@@ -1,0 +1,65 @@
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.about-text {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text p {
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+/* Tech Stack Icons */
+.tech-stack-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.tech-icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    transition: transform var(--transition-speed), color var(--transition-speed);
+}
+
+.tech-icon {
+    font-size: 3rem;
+    transition: color var(--transition-speed);
+}
+
+.tech-icon-wrapper span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: all var(--transition-speed);
+}
+
+.tech-icon-wrapper:hover {
+    transform: translateY(-5px);
+    color: var(--text-primary);
+}
+
+.tech-icon-wrapper:hover span {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Icon specific hover colors */
+.tech-icon-wrapper:hover .tech-icon {
+    filter: drop-shadow(0 0 8px var(--accent-primary));
+}

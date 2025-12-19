@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Base de données MariaDB
+  db:
+    image: mariadb:latest
+    container_name: portfolio-db
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USERNAME}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "3307:3306" # Mapped to 3307 to avoid conflict with local DB if any
+    volumes:
+      - db_data:/var/lib/mysql
+
+  # Backend (API)
+  backend:
+    build: ./backend
+    container_name: portfolio-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DB_TYPE: mariadb
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE: portfolio
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      - db
+
+  # Frontend (React + Nginx)
+  frontend:
+    build: ./frontend/nuno-portfolio
+    container_name: portfolio-frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

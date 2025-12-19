@@ -1,0 +1,25 @@
+.typewriter {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.cursor {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--accent-color);
+    width: 10px;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
