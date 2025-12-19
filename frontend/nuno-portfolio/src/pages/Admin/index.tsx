@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import '../components/Section.css';
+import '../../components/Section.css';
+import ProjectsManager from './components/ProjectsManager';
+import SkillsManager from './components/SkillsManager';
+import ExperienceManager from './components/ExperienceManager';
+import LearningManager from './components/LearningManager';
 
 const AdminDashboard: React.FC = () => {
     const { logout } = useAuth();
@@ -16,13 +20,13 @@ const AdminDashboard: React.FC = () => {
     const renderContent = () => {
         switch (activeTab) {
             case 'projects':
-                return <div>Projects Management (Coming Soon)</div>;
+                return <ProjectsManager />;
             case 'skills':
-                return <div>Skills Management (Coming Soon)</div>;
+                return <SkillsManager />;
             case 'experience':
-                return <div>Experience Management (Coming Soon)</div>;
+                return <ExperienceManager />;
             case 'learning':
-                return <div>Learning Management (Coming Soon)</div>;
+                return <LearningManager />;
             default:
                 return <div>Select a tab</div>;
         }

@@ -1,6 +1,6 @@
 import React from 'react';
 import Hero from '../sections/Hero';
-import AboutSection from '../sections/About';
+import AboutSection from './About/components/About';
 import Skills from '../sections/Skills';
 import Learning from '../sections/Learning';
 

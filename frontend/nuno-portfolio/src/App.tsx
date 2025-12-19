@@ -6,7 +6,7 @@ import Projects from './pages/Projects';
 import Experience from './pages/Experience';
 import Information from './pages/Information';
 import Login from './pages/Login';
-import AdminDashboard from './pages/AdminDashboard';
+import AdminDashboard from './pages/Admin';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import ThemeToggle from './components/ThemeToggle';

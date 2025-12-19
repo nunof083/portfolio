@@ -1,7 +1,7 @@
 import React from 'react';
 import { SiLinkedin, SiGithub, SiGmail } from 'react-icons/si';
-import '../components/Section.css';
-import cvFile from '../assets/Nuno_Almeida_Ferreira_CV.pdf';
+import '../../components/Section.css';
+import cvFile from '../../assets/Nuno_Almeida_Ferreira_CV.pdf';
 
 const Information: React.FC = () => {
     return (

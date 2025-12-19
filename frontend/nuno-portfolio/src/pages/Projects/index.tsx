@@ -1,5 +1,6 @@
 import React from 'react';
-import ProjectsSection from '../sections/Projects';
+import ProjectsSection from '../../sections/Projects';
+import '../../components/Section.css';
 
 const Projects: React.FC = () => {
     return (

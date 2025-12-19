@@ -1,7 +1,7 @@
 import React from 'react';
-import Section from '../components/Section';
+import Section from '../../../components/Section';
 import { SiLinux, SiAnsible, SiJenkins, SiDocker, SiKubernetes, SiGit } from 'react-icons/si';
-import './About.css';
+import '../styles/About.css';
 
 const About: React.FC = () => {
     return (
