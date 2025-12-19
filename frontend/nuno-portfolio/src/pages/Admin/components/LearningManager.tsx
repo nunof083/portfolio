@@ -1,11 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-
-interface Learning {
-    id: number;
-    topic: string;
-    description: string;
-}
+import { learningRepository } from '../../../repositories';
+import type { Learning } from '../../../repositories';
 
 const LearningManager: React.FC = () => {
     const [learnings, setLearnings] = useState<Learning[]>([]);
@@ -19,8 +15,7 @@ const LearningManager: React.FC = () => {
 
     const fetchLearnings = async () => {
         try {
-            const response = await fetch('http://localhost:3000/api/learning');
-            const data = await response.json();
+            const data = await learningRepository.getAll();
             setLearnings(data);
         } catch (error) {
             console.error('Error fetching learning:', error);
@@ -31,12 +26,7 @@ const LearningManager: React.FC = () => {
         if (!window.confirm('Are you sure you want to delete this learning item?')) return;
 
         try {
-            await fetch(`http://localhost:3000/api/learning/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
-            });
+            await learningRepository.delete(id, token!);
             fetchLearnings();
         } catch (error) {
             console.error('Error deleting learning item:', error);
@@ -45,21 +35,13 @@ const LearningManager: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const url = isEditing
-            ? `http://localhost:3000/api/learning/${currentLearning.id}`
-            : 'http://localhost:3000/api/learning';
-
-        const method = isEditing ? 'PATCH' : 'POST';
 
         try {
-            await fetch(url, {
-                method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(currentLearning)
-            });
+            if (isEditing && currentLearning.id) {
+                await learningRepository.update(currentLearning.id, currentLearning, token!);
+            } else {
+                await learningRepository.create(currentLearning as { topic: string; description: string }, token!);
+            }
             setIsEditing(false);
             setCurrentLearning({});
             fetchLearnings();

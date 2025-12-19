@@ -1,12 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-
-interface Skill {
-    id: number;
-    name: string;
-    category: string;
-    icon: string;
-}
+import { skillsRepository } from '../../../repositories';
+import type { Skill, SkillInput } from '../../../repositories';
 
 const SkillsManager: React.FC = () => {
     const [skills, setSkills] = useState<Skill[]>([]);
@@ -20,8 +15,7 @@ const SkillsManager: React.FC = () => {
 
     const fetchSkills = async () => {
         try {
-            const response = await fetch('http://localhost:3000/api/skills');
-            const data = await response.json();
+            const data = await skillsRepository.getAll();
             setSkills(data);
         } catch (error) {
             console.error('Error fetching skills:', error);
@@ -32,12 +26,7 @@ const SkillsManager: React.FC = () => {
         if (!window.confirm('Are you sure you want to delete this skill?')) return;
 
         try {
-            await fetch(`http://localhost:3000/api/skills/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
-            });
+            await skillsRepository.delete(id, token!);
             fetchSkills();
         } catch (error) {
             console.error('Error deleting skill:', error);
@@ -46,21 +35,20 @@ const SkillsManager: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const url = isEditing
-            ? `http://localhost:3000/api/skills/${currentSkill.id}`
-            : 'http://localhost:3000/api/skills';
 
-        const method = isEditing ? 'PATCH' : 'POST';
+        console.log('Token:', token); // Debug log
+
+        if (!token) {
+            console.error('No authentication token available');
+            return;
+        }
 
         try {
-            await fetch(url, {
-                method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(currentSkill)
-            });
+            if (isEditing && currentSkill.id) {
+                await skillsRepository.update(currentSkill.id, currentSkill, token);
+            } else {
+                await skillsRepository.create(currentSkill as SkillInput, token);
+            }
             setIsEditing(false);
             setCurrentSkill({});
             fetchSkills();

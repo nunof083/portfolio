@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-
-interface Experience {
-    id: number;
-    role: string;
-    company: string;
-    period: string;
-    description: string;
-    type: 'work' | 'education';
-}
+import { experienceRepository } from '../../../repositories';
+import type { Experience, ExperienceInput } from '../../../repositories';
 
 const ExperienceManager: React.FC = () => {
     const [experiences, setExperiences] = useState<Experience[]>([]);
@@ -22,8 +15,7 @@ const ExperienceManager: React.FC = () => {
 
     const fetchExperiences = async () => {
         try {
-            const response = await fetch('http://localhost:3000/api/experience');
-            const data = await response.json();
+            const data = await experienceRepository.getAll();
             setExperiences(data);
         } catch (error) {
             console.error('Error fetching experience:', error);
@@ -34,12 +26,7 @@ const ExperienceManager: React.FC = () => {
         if (!window.confirm('Are you sure you want to delete this experience?')) return;
 
         try {
-            await fetch(`http://localhost:3000/api/experience/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
-            });
+            await experienceRepository.delete(id, token!);
             fetchExperiences();
         } catch (error) {
             console.error('Error deleting experience:', error);
@@ -48,21 +35,13 @@ const ExperienceManager: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const url = isEditing
-            ? `http://localhost:3000/api/experience/${currentExperience.id}`
-            : 'http://localhost:3000/api/experience';
-
-        const method = isEditing ? 'PATCH' : 'POST';
 
         try {
-            await fetch(url, {
-                method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(currentExperience)
-            });
+            if (isEditing && currentExperience.id) {
+                await experienceRepository.update(currentExperience.id, currentExperience, token!);
+            } else {
+                await experienceRepository.create(currentExperience as ExperienceInput, token!);
+            }
             setIsEditing(false);
             setCurrentExperience({ type: 'work' });
             fetchExperiences();

@@ -1,15 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../context/AuthContext';
-
-interface Project {
-    id: number;
-    title: string;
-    description: string;
-    techStack: string[];
-    githubLink: string;
-    demoLink: string;
-    imageUrl: string;
-}
+import { projectsRepository } from '../../../repositories';
+import type { Project, ProjectInput } from '../../../repositories';
 
 const ProjectsManager: React.FC = () => {
     const [projects, setProjects] = useState<Project[]>([]);
@@ -23,8 +15,7 @@ const ProjectsManager: React.FC = () => {
 
     const fetchProjects = async () => {
         try {
-            const response = await fetch('http://localhost:3000/api/projects');
-            const data = await response.json();
+            const data = await projectsRepository.getAll();
             setProjects(data);
         } catch (error) {
             console.error('Error fetching projects:', error);
@@ -35,12 +26,7 @@ const ProjectsManager: React.FC = () => {
         if (!window.confirm('Are you sure you want to delete this project?')) return;
 
         try {
-            await fetch(`http://localhost:3000/api/projects/${id}`, {
-                method: 'DELETE',
-                headers: {
-                    'Authorization': `Bearer ${token}`
-                }
-            });
+            await projectsRepository.delete(id, token!);
             fetchProjects();
         } catch (error) {
             console.error('Error deleting project:', error);
@@ -49,21 +35,13 @@ const ProjectsManager: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        const url = isEditing
-            ? `http://localhost:3000/api/projects/${currentProject.id}`
-            : 'http://localhost:3000/api/projects';
-
-        const method = isEditing ? 'PATCH' : 'POST';
 
         try {
-            await fetch(url, {
-                method,
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(currentProject)
-            });
+            if (isEditing && currentProject.id) {
+                await projectsRepository.update(currentProject.id, currentProject, token!);
+            } else {
+                await projectsRepository.create(currentProject as ProjectInput, token!);
+            }
             setIsEditing(false);
             setCurrentProject({});
             fetchProjects();

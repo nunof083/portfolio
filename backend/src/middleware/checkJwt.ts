@@ -2,8 +2,14 @@ import { Request, Response, NextFunction } from "express"
 import * as jwt from "jsonwebtoken"
 
 export const checkJwt = (req: Request, res: Response, next: NextFunction) => {
-    // Get the jwt token from the head
-    const token = <string>req.headers["auth"]
+    // Get the jwt token from the Authorization header
+    const authHeader = req.headers["authorization"]
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        res.status(401).send()
+        return
+    }
+
+    const token = authHeader.split(" ")[1]
     let jwtPayload
 
     // Try to validate the token and get data

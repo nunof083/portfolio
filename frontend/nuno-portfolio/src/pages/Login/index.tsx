@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { authRepository } from '../../repositories';
 import '../../components/Section.css';
 
 const Login: React.FC = () => {
@@ -15,19 +16,7 @@ const Login: React.FC = () => {
         setError('');
 
         try {
-            const response = await fetch('http://localhost:3000/auth/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ username, password }),
-            });
-
-            if (!response.ok) {
-                throw new Error('Login failed');
-            }
-
-            const data = await response.json();
+            const data = await authRepository.login({ username, password });
             login(data.token);
             navigate('/admin');
         } catch (err) {
