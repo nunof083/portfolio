@@ -1,5 +1,5 @@
 import React from 'react';
-import '../../components/Section.css'; // Reusing section styles
+import '@/components/common/Section/Section.css'; // Reusing section styles
 
 const Experience: React.FC = () => {
     const experiences = [

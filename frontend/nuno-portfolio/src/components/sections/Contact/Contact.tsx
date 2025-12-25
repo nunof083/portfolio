@@ -1,5 +1,5 @@
 import React from 'react';
-import Section from '../components/Section';
+import { Section } from '@/components/common';
 import './Contact.css';
 
 const Contact: React.FC = () => {
@@ -11,13 +11,13 @@ const Contact: React.FC = () => {
                     Que vous ayez une question ou juste envie de dire bonjour, n'hésitez pas !
                 </p>
                 <div className="contact-methods">
-                    <a href="mailto:contact@example.com" className="contact-btn">
+                    <a href="mailto:nunof083@gmail.com" className="contact-btn">
                         <span className="icon">✉️</span> Envoyer un email
                     </a>
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="contact-btn">
+                    <a href="https://github.com/nf083" target="_blank" rel="noopener noreferrer" className="contact-btn">
                         <span className="icon">🐙</span> GitHub
                     </a>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="contact-btn">
+                    <a href="https://www.linkedin.com/in/nuno-ferreira-web1/" target="_blank" rel="noopener noreferrer" className="contact-btn">
                         <span className="icon">💼</span> LinkedIn
                     </a>
                 </div>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { authRepository } from '../../repositories';
-import '../../components/Section.css';
+import '@/components/common/Section/Section.css';
 
 const Login: React.FC = () => {
     const [username, setUsername] = useState('');

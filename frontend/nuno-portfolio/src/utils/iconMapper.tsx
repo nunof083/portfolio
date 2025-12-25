@@ -1,10 +1,10 @@
 import React from 'react';
-import { 
-    SiLinux, 
-    SiAnsible, 
-    SiJenkins, 
-    SiDocker, 
-    SiKubernetes, 
+import {
+    SiLinux,
+    SiAnsible,
+    SiJenkins,
+    SiDocker,
+    SiKubernetes,
     SiGit,
     SiReact,
     SiTypescript,
@@ -21,12 +21,12 @@ import {
     SiNginx,
     SiApache,
     SiTerraform,
-    SiAmazonaws,
-    SiGooglecloud,
-    SiMicrosoftazure
+    SiAmazon,
+    SiGooglecloud
 } from 'react-icons/si';
+import { VscAzure } from 'react-icons/vsc';
 import { FaCode } from 'react-icons/fa';
-import { IconType } from 'react-icons';
+import type { IconType } from 'react-icons';
 
 export const getIconForSkill = (skillName: string, iconName?: string): React.ReactElement => {
     // Map of icon names (from DB) or skill names to Icon components
@@ -40,9 +40,9 @@ export const getIconForSkill = (skillName: string, iconName?: string): React.Rea
         'k8s': SiKubernetes,
         'git': SiGit,
         'terraform': SiTerraform,
-        'aws': SiAmazonaws,
+        'aws': SiAmazon,
         'gcp': SiGooglecloud,
-        'azure': SiMicrosoftazure,
+        'azure': VscAzure,
         'nginx': SiNginx,
         'apache': SiApache,
 

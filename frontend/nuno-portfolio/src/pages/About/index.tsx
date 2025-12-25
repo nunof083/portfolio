@@ -1,8 +1,6 @@
 import React from 'react';
-import AboutSection from './components/About';
-import Skills from '../../sections/Skills';
-import '../../components/Section.css';
-import Learning from '../../sections/Learning';
+import { AboutSection, Skills, Learning } from '@/components/sections';
+import '@/components/common/Section/Section.css';
 
 const About: React.FC = () => {
     return (

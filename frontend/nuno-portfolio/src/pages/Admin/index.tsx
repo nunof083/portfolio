@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import '../../components/Section.css';
+import '@/components/common/Section/Section.css';
 import ProjectsManager from './components/ProjectsManager';
 import SkillsManager from './components/SkillsManager';
 import ExperienceManager from './components/ExperienceManager';

@@ -1,6 +1,5 @@
 import React from 'react';
-import Section from '../components/Section';
-import SkillBadge from '../components/SkillBadge';
+import { Section, SkillBadge } from '@/components/common';
 import './Skills.css';
 
 const Skills: React.FC = () => {
